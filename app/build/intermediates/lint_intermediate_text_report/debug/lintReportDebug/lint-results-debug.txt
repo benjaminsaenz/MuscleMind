@@ -1,0 +1,299 @@
+C:\MuscleMind\app\build\intermediates\lint-cache\lintReportDebug\migrated-jars\androidx.navigation.common.lint.NavigationCommonIssueRegistry-5daa12651be0734e..jar: Warning: Library lint checks out of date;
+these checks will be skipped!
+
+Lint found an issue registry (androidx.navigation.common.lint.NavigationCommonIssueRegistry)
+which was compiled against an older version of lint
+than this one. This is usually fine, but not in this
+case; some basic verification shows that the lint
+check jar references (for example) the following API
+which is no longer valid in this version of lint:
+org.jetbrains.kotlin.analysis.api.lifetime.KaDefaultLifetimeTokenProvider#Companion
+(Referenced from androidx/navigation/lint/UtilKt.class)
+
+Therefore, this lint check library is not included
+in analysis. This affects the following lint checks:
+EmptyNavDeepLink,WrongStartDestinationType,MissingSerializableAnnotation,MissingKeepAnnotation
+
+Recompile the checks against the latest version, or if
+this is a check bundled with a third-party library, see
+if there is a more recent version available.
+
+Version of Lint API this lint check is using is 14.
+The Lint API version currently running is 16 (8.7+). [ObsoleteLintCustomCheck]
+C:\MuscleMind\app\build\intermediates\lint-cache\lintReportDebug\migrated-jars\androidx.navigation.compose.lint.NavigationComposeIssueRegistry-598b224f0ce2f9f2..jar: Warning: Library lint checks out of date;
+these checks will be skipped!
+
+Lint found an issue registry (androidx.navigation.compose.lint.NavigationComposeIssueRegistry)
+which was compiled against an older version of lint
+than this one. This is usually fine, but not in this
+case; some basic verification shows that the lint
+check jar references (for example) the following API
+which is no longer valid in this version of lint:
+org.jetbrains.kotlin.analysis.api.lifetime.KaDefaultLifetimeTokenProvider#Companion
+(Referenced from androidx/navigation/lint/UtilKt.class)
+
+Therefore, this lint check library is not included
+in analysis. This affects the following lint checks:
+ComposableDestinationInComposeScope
+ComposableNavGraphInComposeScope
+UnrememberedGetBackStackEntry
+WrongStartDestinationType
+MissingKeepAnnotation
+MissingSerializableAnnotation
+
+Recompile the checks against the latest version, or if
+this is a check bundled with a third-party library, see
+if there is a more recent version available.
+
+Version of Lint API this lint check is using is 14.
+The Lint API version currently running is 16 (8.7+). [ObsoleteLintCustomCheck]
+C:\MuscleMind\app\build\intermediates\lint-cache\lintReportDebug\migrated-jars\androidx.navigation.runtime.lint.NavigationRuntimeIssueRegistry-a8fea42aedb9bdb3..jar: Warning: Library lint checks out of date;
+these checks will be skipped!
+
+Lint found an issue registry (androidx.navigation.runtime.lint.NavigationRuntimeIssueRegistry)
+which was compiled against an older version of lint
+than this one. This is usually fine, but not in this
+case; some basic verification shows that the lint
+check jar references (for example) the following API
+which is no longer valid in this version of lint:
+org.jetbrains.kotlin.analysis.api.lifetime.KaDefaultLifetimeTokenProvider#Companion
+(Referenced from androidx/navigation/lint/UtilKt.class)
+
+Therefore, this lint check library is not included
+in analysis. This affects the following lint checks:
+DeepLinkInActivityDestination,WrongStartDestinationType,WrongNavigateRouteType,MissingKeepAnnotation,MissingSerializableAnnotation
+
+Recompile the checks against the latest version, or if
+this is a check bundled with a third-party library, see
+if there is a more recent version available.
+
+Version of Lint API this lint check is using is 14.
+The Lint API version currently running is 16 (8.7+). [ObsoleteLintCustomCheck]
+
+   Explanation for issues of type "ObsoleteLintCustomCheck":
+   Lint can be extended with "custom checks": additional checks implemented by
+   developers and libraries to for example enforce specific API usages
+   required by a library or a company coding style guideline.
+
+   The Lint APIs are not yet stable, so these checks may either cause a
+   performance degradation, or stop working, or provide wrong results.
+
+   This warning flags custom lint checks that are found to be using obsolete
+   APIs and will need to be updated to run in the current lint environment.
+
+   It may also flag issues found to be using a newer version of the API,
+   meaning that you need to use a newer version of lint (or Android Studio or
+   Gradle plugin etc) to work with these checks.
+
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\GymsNearbyScreen.kt:56: Warning: Implicitly using the default locale is a common source of bugs: Use String.format(Locale, ...) instead [DefaultLocale]
+            Text(gym.name + " — " + String.format("%.2f km", dist))
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.ROOT) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+C:\MuscleMind\app\build.gradle:15: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 34
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\MuscleMind\app\build.gradle:45: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.13.0 [GradleDependency]
+    implementation 'com.google.android.material:material:1.12.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:46: Warning: A newer version of androidx.navigation:navigation-compose than 2.8.3 is available: 2.9.5 [GradleDependency]
+    implementation "androidx.navigation:navigation-compose:2.8.3"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:47: Warning: A newer version of com.google.code.gson:gson than 2.10.1 is available: 2.11.0 [GradleDependency]
+    implementation "com.google.code.gson:gson:2.10.1"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:51: Warning: A newer version of androidx.compose:compose-bom than 2024.10.00 is available: 2025.10.00 [GradleDependency]
+    implementation platform('androidx.compose:compose-bom:2024.10.00')
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:60: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.11.0 [GradleDependency]
+    implementation 'androidx.activity:activity-compose:1.9.3'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:61: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.9.4 [GradleDependency]
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.8.7'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:73: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.11.0 [GradleDependency]
+    implementation "androidx.activity:activity-compose:1.9.3"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:74: Warning: A newer version of androidx.compose.ui:ui than 1.7.4 is available: 1.9.3 [GradleDependency]
+    implementation "androidx.compose.ui:ui:1.7.4"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:75: Warning: A newer version of androidx.compose.material3:material3 than 1.3.0 is available: 1.4.0 [GradleDependency]
+    implementation "androidx.compose.material3:material3:1.3.0"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:76: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.4 is available: 2.9.4 [GradleDependency]
+    implementation "androidx.lifecycle:lifecycle-runtime-compose:2.8.4"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:79: Warning: A newer version of androidx.room:room-runtime than 2.7.0 is available: 2.8.2 [GradleDependency]
+    implementation "androidx.room:room-runtime:2.7.0"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:80: Warning: A newer version of androidx.room:room-compiler than 2.7.0 is available: 2.8.2 [GradleDependency]
+    kapt "androidx.room:room-compiler:2.7.0"
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:81: Warning: A newer version of androidx.room:room-ktx than 2.7.0 is available: 2.8.2 [GradleDependency]
+    implementation "androidx.room:room-ktx:2.7.0"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\build.gradle:84: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-core than 1.8.1 is available: 1.9.0 [GradleDependency]
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1"
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\ExercisesScreen.kt:6: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Button
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\ExercisesScreen.kt:7: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Text
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\GymsNearbyScreen.kt:10: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Button
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\GymsNearbyScreen.kt:11: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Text
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\HomeScreen.kt:6: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Button
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\HomeScreen.kt:7: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Text
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\LoginScreen.kt:6: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Button
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\LoginScreen.kt:7: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.OutlinedTextField
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\LoginScreen.kt:8: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Text
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\MainActivity.kt:7: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.MaterialTheme
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\MainActivity.kt:8: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Surface
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\RegisterScreen.kt:6: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Button
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\RegisterScreen.kt:7: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.OutlinedTextField
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\RegisterScreen.kt:8: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Text
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\RoutineBuilderScreen.kt:6: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Button
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\RoutineBuilderScreen.kt:7: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.OutlinedTextField
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\screens\RoutineBuilderScreen.kt:8: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.Text
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\theme\Theme.kt:3: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.MaterialTheme
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\java\com\example\musclemind\ui\theme\Theme.kt:4: Warning: Using a material import while also using the material3 library [UsingMaterialAndMaterial3Libraries from androidx.compose.material3]
+import androidx.compose.material.lightColors
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UsingMaterialAndMaterial3Libraries":
+   material and material3 are separate design system libraries that are
+   incompatible with each other, as they have their own distinct theming
+   systems. Using components from both libraries concurrently can cause
+   issues: for example material components will not pick up the correct
+   content color from a material3 container, and vice versa.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.material3
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+C:\MuscleMind\app\build.gradle:80: Warning: This library supports using KSP instead of kapt, which greatly improves performance. Learn more: https://developer.android.com/studio/build/migrate-to-ksp [KaptUsageInsteadOfKsp]
+    kapt "androidx.room:room-compiler:2.7.0"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "KaptUsageInsteadOfKsp":
+   KSP is a more efficient replacement for kapt. For libraries that support
+   both, KSP should be used to improve build times.
+
+   https://developer.android.com/studio/build/migrate-to-ksp
+
+C:\MuscleMind\app\src\main\res\values\colors.xml:3: Warning: The resource R.color.purple_200 appears to be unused [UnusedResources]
+    <color name="purple_200">#BB86FC</color>
+           ~~~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\res\values\colors.xml:6: Warning: The resource R.color.teal_200 appears to be unused [UnusedResources]
+    <color name="teal_200">#03DAC5</color>
+           ~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\res\values\colors.xml:7: Warning: The resource R.color.teal_700 appears to be unused [UnusedResources]
+    <color name="teal_700">#018786</color>
+           ~~~~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\res\values\colors.xml:8: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#000000</color>
+           ~~~~~~~~~~~~
+C:\MuscleMind\app\src\main\res\values\colors.xml:9: Warning: The resource R.color.white appears to be unused [UnusedResources]
+    <color name="white">#FFFFFF</color>
+           ~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+C:\MuscleMind\app\src\main\AndroidManifest.xml:6: Warning: Should explicitly set android:icon, there is no default [MissingApplicationIcon]
+    <application
+     ~~~~~~~~~~~
+
+   Explanation for issues of type "MissingApplicationIcon":
+   You should set an icon for the application as whole because there is no
+   default. This attribute must be set as a reference to a drawable resource
+   containing the image (for example @drawable/icon).
+
+   https://developer.android.com/studio/publish/preparing#publishing-configure
+
+0 errors, 45 warnings
